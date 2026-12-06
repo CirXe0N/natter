@@ -21,4 +21,8 @@ var (
 	Icon512 []byte
 	//go:embed public/icon-192.png
 	Icon192 []byte
+	// IconMac is Icon512 shrunk onto Apple's icon grid, with a transparent
+	// margin, so it matches the size of other macOS app icons.
+	//go:embed public/icon-mac.png
+	IconMac []byte
 )

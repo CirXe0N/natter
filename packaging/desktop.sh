@@ -36,7 +36,7 @@ darwin)
 	sed "s/VERSION/$VERSION/g" packaging/Info.plist >"$app/Contents/Info.plist"
 	cp THIRD_PARTY_LICENSES.txt "$app/Contents/Resources/"
 	for s in 16 32 128 256 512; do
-		sips -z $s $s web/public/icon-512.png --out "build/mac/natter.iconset/icon_${s}x${s}.png" >/dev/null
+		sips -z $s $s web/public/icon-mac.png --out "build/mac/natter.iconset/icon_${s}x${s}.png" >/dev/null
 	done
 	iconutil -c icns build/mac/natter.iconset -o "$app/Contents/Resources/natter.icns"
 	codesign --force --deep --sign - "$app" # ad hoc: Apple silicon runs nothing unsigned
