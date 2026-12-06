@@ -63,7 +63,7 @@ func installDesktop(exe string) error {
 		if err := writeFile(filepath.Join(c, "Info.plist"), []byte(infoPlist), 0o644); err != nil {
 			return err
 		}
-		if err := writeFile(filepath.Join(c, "Resources", "natter.icns"), icnsFile(web.Icon512), 0o644); err != nil {
+		if err := writeFile(filepath.Join(c, "Resources", "natter.icns"), icnsFile(web.IconMac), 0o644); err != nil {
 			return err
 		}
 		// Backgrounded so the app exits at once: a second click then runs

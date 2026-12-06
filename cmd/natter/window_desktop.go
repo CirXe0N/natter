@@ -45,10 +45,14 @@ func openWindow(vaultKey string) error {
 	}
 	// New exits at once when another Natter window app is running, after
 	// telling that one to show its window, so only one server ever starts.
+	icon := web.Icon512
+	if runtime.GOOS == "darwin" {
+		icon = web.IconMac // macOS draws this as the Dock icon
+	}
 	app := application.New(application.Options{
 		Name:        "Natter",
 		Description: "A UI for NATS™",
-		Icon:        web.Icon512,
+		Icon:        icon,
 		SingleInstance: &application.SingleInstanceOptions{
 			UniqueID:               appID,
 			OnSecondInstanceLaunch: func(application.SecondInstanceData) { show() },
