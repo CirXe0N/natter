@@ -43,13 +43,16 @@ install -m 755 natter ~/.local/bin/</code></pre>
 <h2 id="first-run-warnings">First-run warnings on macOS and Windows</h2>
 <p>The desktop app and the release binaries aren't signed by Apple or Microsoft yet, so both systems warn the first time you run a downloaded copy. Verify the checksum first, then:</p>
 <h3>macOS</h3>
-<p>macOS says Apple could not check Natter for malicious software. Try to open it once, then open <strong>System Settings → Privacy &amp; Security</strong>, find the message about Natter and choose <strong>Open Anyway</strong>.</p>
-<p>For the command-line binary you can instead remove the quarantine flag your browser added, then run it again:</p>
+<p>macOS says Apple could not verify Natter is free of malware. Try to open it once, then open <strong>System Settings → Privacy &amp; Security</strong>, find the message about Natter and choose <strong>Open Anyway</strong>.</p>
+<p>Or remove the quarantine flag your browser added, then open it again. For the desktop app, after dragging it to Applications:</p>
+<pre><code>xattr -dr com.apple.quarantine /Applications/Natter.app</code></pre>
+<p>For the command-line binary:</p>
 <pre><code>xattr -d com.apple.quarantine ./natter</code></pre>
 <p>A launcher entry made by <code>natter install-desktop</code> is created on your Mac, not downloaded, so it has no flag.</p>
 <h3>Windows</h3>
 <p>Running the installer or <code>natter.exe</code> from Explorer shows <strong>Windows protected your PC</strong>. Choose <strong>More info</strong>, then <strong>Run anyway</strong>. Or clear the downloaded-file mark first, in PowerShell:</p>
-<pre><code>Unblock-File .\natter.exe</code></pre>
+<pre><code>Unblock-File .\natter-desktop_windows_amd64-setup.exe</code></pre>
+<p>Use the name of the file you downloaded, such as <code>natter.exe</code> for the command-line binary. With the installer, only the installer warns; the Natter it installs starts without a prompt.</p>
 <div class="callout warn">
   <p class="callout-title">Smart App Control</p>
   <p>On Windows 11, Smart App Control can block unsigned programs without offering <strong>Run anyway</strong>. Natter then only runs with Smart App Control turned off, in <strong>Windows Security → App &amp; browser control</strong>.</p>
