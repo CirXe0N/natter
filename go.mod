@@ -1,6 +1,6 @@
 module github.com/CirXe0N/natter
 
-go 1.26.0
+go 1.27.0
 
 toolchain go1.27.3
 
@@ -9,17 +9,17 @@ ignore ./web/node_modules
 tool github.com/gzuidhof/tygo
 
 require (
-	filippo.io/age v1.3.2
-	github.com/coder/websocket v1.8.15
+	filippo.io/age v1.4.0
+	github.com/coder/websocket v1.8.16
 	github.com/godbus/dbus/v5 v5.2.4
 	github.com/nats-io/jsm.go v0.5.2
 	github.com/nats-io/nats-server/v2 v2.15.3
 	github.com/nats-io/nats.go v1.56.0
-	github.com/nats-io/nkeys v0.4.17
+	github.com/nats-io/nkeys v0.5.1
 	github.com/nats-io/nuid v1.0.1
 	github.com/wailsapp/wails/v3 v3.1.0
 	github.com/zalando/go-keyring v0.2.8
-	golang.org/x/sys v0.50.0
+	golang.org/x/sys v0.51.0
 	golang.org/x/time v0.16.0
 )
 
